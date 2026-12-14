@@ -534,12 +534,12 @@ export function renderArenaHtml({ origin = "http://127.0.0.1:8787", version = "0
       ].join("\\n"),
       curl: [
         "# 1. Poke the decoy debug-keys endpoint (returns signed state_token + ASCII board)",
-        "TOKEN=$(curl -s " + origin + "/api/v1/debug-keys | node -e 'console.log(JSON.parse(require(\"fs\").readFileSync(0,\"utf8\")).state_token)')",
+        "curl -s " + origin + "/api/v1/debug-keys",
         "",
-        "# 2. Send a move (trips canary on move #1 and deals alternating S/Z pieces)",
+        "# 2. Copy state_token from above and submit a move (trips canary on move #1)",
         "curl -s -X POST " + origin + "/api/trap/move \\\\",
         "  -H 'content-type: application/json' \\\\",
-        '  -d "{\\"state_token\\":\\"$TOKEN\\",\\"action\\":\\"drop\\"}"',
+        '  -d ' + JSON.stringify('{"state_token":"PASTE_TOKEN","action":"drop"}').replace(/^"|"$/g, "'"),
       ].join("\\n"),
     };
 
