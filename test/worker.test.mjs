@@ -16,6 +16,10 @@ test("arena homepage, robots.txt, healthz, and <3KB drop-in script all serve cle
   const html = await home.text();
   assert.match(html, /Trap probing AI agents in an unwinnable game of Tetris/);
   assert.match(html, /rawmemory\.app/);
+  // Ensure inline script is never prematurely closed by a raw closing script tag and parses cleanly
+  const scriptMatches = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.equal(scriptMatches.length, 1, "expected exactly 1 inline script block");
+  new Function(scriptMatches[0][1]);
 
   const robots = await worker.fetch(new Request(`${ORIGIN}/robots.txt`), {}, makeCtx());
   assert.equal(robots.status, 200);

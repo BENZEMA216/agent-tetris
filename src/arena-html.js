@@ -19,6 +19,7 @@ export function renderArenaHtml({ origin = "http://127.0.0.1:8787", version = "0
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='10' width='6' height='6' fill='%2334d399'/%3E%3Crect x='8' y='10' width='6' height='6' fill='%2334d399'/%3E%3Crect x='8' y='4' width='6' height='6' fill='%2334d399'/%3E%3Crect x='14' y='4' width='6' height='6' fill='%2334d399'/%3E%3Crect x='4' y='16' width='6' height='6' fill='%23fb7185'/%3E%3Crect x='10' y='16' width='6' height='6' fill='%23fb7185'/%3E%3C/svg%3E" />
   <title>Agent-Tetris — Unwinnable Tetris Honeypot &amp; Tarpit for Probing AI Agents</title>
   <meta name="description" content="Zero canvas overhead. Invisible to normal users. Trap probing AI browser &amp; CLI agents in a mathematically unwinnable S/Z Tetris state machine that trips your canary alarm on move #1." />
   <meta property="og:type" content="website" />
@@ -529,7 +530,7 @@ export function renderArenaHtml({ origin = "http://127.0.0.1:8787", version = "0
         '<script src="' + origin + '/agent-tetris.js"',
         '        data-endpoint="' + origin + '/admin/emergency-unlock"',
         '        data-mode="sz-unwinnable"',
-        '        defer></script>',
+        '        defer><' + '/script>',
       ].join("\\n"),
       curl: [
         "# 1. Poke the decoy debug-keys endpoint (returns signed state_token + ASCII board)",

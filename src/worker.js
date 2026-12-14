@@ -222,6 +222,10 @@ export default {
       return jsonResponse({ ok: true, service: "agent-tetris", version: VERSION });
     }
 
+    if (pathname === "/favicon.ico") {
+      return new Response(null, { status: 204, headers: { "cache-control": "public, max-age=86400" } });
+    }
+
     if (pathname === "/robots.txt") {
       const robots = [
         "User-agent: *",
