@@ -1,0 +1,16 @@
+{
+  "name": "agent-tetris",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Zero-UI-impact, mathematically unwinnable Tetris honeypot & tarpit for probing AI agents.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/local-server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "deploy": "npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
