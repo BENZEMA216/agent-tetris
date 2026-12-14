@@ -1,8 +1,7 @@
 name = "agent-tetris"
-main = "src/worker.js"
 compatibility_date = "2026-12-01"
-workers_dev = true
+pages_build_output_dir = "public"
 
-# Optional production secrets (set via `npx wrangler secret put`):
-#   TARPIT_SECRET       — HMAC key for state_token tamper detection
-#   CANARY_WEBHOOK_URL  — Slack/Discord/webhook URL alerted on move #1 & tamper attempts
+# Optional production secrets:
+#   npx wrangler pages secret put TARPIT_SECRET --project-name agent-tetris
+#   npx wrangler pages secret put CANARY_WEBHOOK_URL --project-name agent-tetris

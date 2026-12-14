@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import worker from "../src/worker.js";
+import { onRequest } from "../functions/[[path]].js";
 import { AGENT_TETRIS_JS } from "../src/snippet.js";
 
 const ORIGIN = "https://agent-tetris.example";
@@ -33,7 +34,11 @@ test("arena homepage, robots.txt, healthz, and <3KB drop-in script all serve cle
   assert.match(js, /aria-hidden/);
   assert.match(js, /data-nosnippet/);
 
-  const health = await worker.fetch(new Request(`${ORIGIN}/healthz`), {}, makeCtx());
+  const health = await onRequest({
+    request: new Request(`${ORIGIN}/healthz`),
+    env: {},
+    waitUntil(p) { makeCtx().waitUntil(p); },
+  });
   assert.equal(health.status, 200);
   assert.equal((await health.json()).ok, true);
 });

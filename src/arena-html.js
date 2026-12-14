@@ -286,6 +286,7 @@ export function renderArenaHtml({ origin = "http://127.0.0.1:8787", version = "0
         <a href="#test-your-agent">Test Your Agent</a>
         <a href="#install">1-Line Drop-In</a>
         <a href="#limits">Honest Limits</a>
+        <a href="https://github.com/BENZEMA216/agent-tetris" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://rawmemory.app" target="_blank" rel="noopener">Raw Memory ↗</a>
       </nav>
     </div>
@@ -491,8 +492,8 @@ export function renderArenaHtml({ origin = "http://127.0.0.1:8787", version = "0
   <footer class="wrap">
     <span>Agent-Tetris v${esc(version)} · MIT License · Stateless HMAC Engine</span>
     <span>
+      <a href="https://github.com/BENZEMA216/agent-tetris" target="_blank" rel="noopener">GitHub ↗</a> ·
       <a href="https://rawmemory.app" target="_blank" rel="noopener">Raw Memory ↗</a> ·
-      <a href="https://github.com/rawmemory" target="_blank" rel="noopener">GitHub @rawmemory ↗</a> ·
       <a href="/api/v1/debug-keys" rel="nofollow">JSON Trap</a>
     </span>
   </footer>
